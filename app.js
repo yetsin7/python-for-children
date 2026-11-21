@@ -136,7 +136,7 @@ function renderHome() {
   renderNavigation(null);
   main.innerHTML = '<section class="welcome"><span class="welcome-art" aria-hidden="true">🤖✨</span>' +
     '<p class="eyebrow">' + escapeHtml(CHILD_UI.home.greeting) + '</p><h1>' + escapeHtml(CHILD_UI.home.title) + '</h1>' +
-    '<p class="welcome-copy">' + escapeHtml(CHILD_UI.home.introduction) + '</p>' +
+    '<p class="welcome-copy">' + escapeHtml(window.PROJECT_PATH.intro) + '</p>' +
     '<a class="button button-main" href="#mision-' + (state.lastLesson || 1) + '">🚀 ' +
     escapeHtml(state.lastLesson || state.completed.length ? CHILD_UI.home.continue : CHILD_UI.home.start) + "</a>" +
     (state.completed.length ? "" : ' <a class="button" href="#preparar">🧰 ' + escapeHtml(CHILD_UI.home.setupFirst) + '</a>') +
@@ -179,6 +179,7 @@ function renderLesson(id) {
     '</p><h1 tabindex="-1">' + escapeHtml(lesson.title) + '</h1></div></header>' +
     '<p class="story">' + inlineMarkup(lesson.story) + '</p>' +
     '<section class="idea-card"><h2>💡 ' + escapeHtml(CHILD_UI.lesson.idea) + '</h2><p>' + inlineMarkup(lesson.idea) + '</p></section>' +
+    projectStageMarkup(id) +
     '<section class="idea-card words-card"><h2>📖 ' + escapeHtml(CHILD_UI.lesson.words) + '</h2>' + wordsMarkup(guide.words) + '</section>' +
     '<section class="editor-section"><div class="section-title"><h2>🔍 ' + escapeHtml(CHILD_UI.lesson.readCode) + '</h2></div>' +
     '<p>' + escapeHtml(CHILD_UI.lesson.readCodeHelp) + '</p>' + codeWalkMarkup(lesson) + '</section>' + typingMarkup(lesson) +
