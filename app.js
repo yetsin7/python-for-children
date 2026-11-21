@@ -184,7 +184,7 @@ function renderLesson(id) {
     '<p>' + escapeHtml(CHILD_UI.lesson.readCodeHelp) + '</p>' + codeWalkMarkup(lesson) + '</section>' + typingMarkup(lesson) +
     '<section class="editor-section"><div class="section-title"><h2>⌨️ ' + escapeHtml(CHILD_UI.lesson.tryCode) + '</h2></div>' +
     '<p class="challenge"><strong>🎯 ' + escapeHtml(CHILD_UI.lesson.challenge) + '</strong> ' + inlineMarkup(lesson.challenge) +
-    ' <details class="hint"><summary>' + escapeHtml(CHILD_UI.lesson.hint) + '</summary><p>' + inlineMarkup(lesson.hint) + '</p></details></p>' +
+    '</p><details class="hint"><summary>' + escapeHtml(CHILD_UI.lesson.hint) + '</summary><p>' + inlineMarkup(lesson.hint) + '</p></details>' +
     howToMarkup() + '</section>' +
     '<section class="idea-card oops-card"><h2>🧯 ' + escapeHtml(CHILD_UI.lesson.troubleshooting) + '</h2><p>' + inlineMarkup(guide.oops) + '</p></section>' +
     '<section class="idea-card"><h2>' + escapeHtml(CHILD_UI.extraPractice) + '</h2><p>' + inlineMarkup(practice.exercise) + '</p></section>' +

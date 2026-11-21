@@ -92,13 +92,13 @@ window.CHILD_LESSONS = [
   {
     id: 9, emoji: "🛠️", title: "Crea tus propios poderes", story: "Pipo quiere tener un superpoder que pueda usar una y otra vez.",
     idea: "Una función es un grupo de instrucciones con nombre. def significa «definir»: crea la función, pero todavía no la ejecuta. Los paréntesis indican dónde podrían ir los datos de entrada. La nota entre tres comillas, llamada docstring, explica qué hace la función; no es una instrucción que se ejecute. Escribe su nombre con paréntesis para llamarla y usar sus instrucciones.",
-    example: "def saludar():\n    \"\"\"Muestra un saludo en pantalla.\"\"\"\n    # ¿Qué instrucción mostraría el saludo?",
+    example: "def greet():\n    \"\"\"Display a greeting for the player.\"\"\"\n    print(\"¡Hola, explorador!\")\n\ngreet()",
     challenge: "Crea una función con un nombre divertido. Haz que muestre un mensaje y úsala dos veces.",
-    starter: "def baile_robot():\n    print(\"🤖 ¡Bip, bop!\")\n\nbaile_robot()\nbaile_robot()",
+    starter: "def robot_dance():\n    \"\"\"Show the robot's dance sound.\"\"\"\n    print(\"🤖 ¡Bip, bop!\")\n\nrobot_dance()\nrobot_dance()",
     hint: "La función empieza con def y :. Las instrucciones de dentro llevan cuatro espacios.",
-    question: "¿Qué hay que escribir para usar una función llamada jugar?",
-    options: ["jugar()", "def jugar", "play!"],
-    answer: 0, why: "La función se ejecuta al escribir su nombre seguido de paréntesis: jugar()."
+    question: "¿Qué hay que escribir para usar una función llamada play?",
+    options: ["play()", "def play", "play!"],
+    answer: 0, why: "La función se ejecuta al escribir su nombre seguido de paréntesis: play()."
   },
   {
     id: 10, emoji: "🎒", title: "La mochila de aventuras", story: "Pipo necesita una lista para no olvidar nada antes de salir.",
@@ -113,10 +113,10 @@ window.CHILD_LESSONS = [
   },
   {
     id: 11, emoji: "🕵️", title: "Detectives de errores", story: "¡El mapa de Pipo no funciona! Los detectives revisan cada pista, paso a paso.",
-    idea: "Los errores son pistas, no fracasos. Lee la última línea del mensaje, comprueba que cada paréntesis y comilla tenga su pareja y cambia una cosa por vez.",
-    example: "mensaje = \"¡Pista encontrada!\"\nprint(mensaje)",
+    idea: "Lee la última línea del mensaje para saber qué pasó. SyntaxError avisa que Python no pudo leer una instrucción, por ejemplo porque falta una comilla. NameError avisa que el programa intentó usar un nombre que no conoce.",
+    example: "message = \"¡Pista encontrada!\"\nprint(message)",
     challenge: "Cambia el mensaje, ejecútalo y luego quita una comilla a propósito. Lee la pista de Python y vuelve a ponerla.",
-    starter: "mensaje = \"¡Pista encontrada!\"\nprint(mensaje)",
+    starter: "message = \"¡Pista encontrada!\"\nprint(message)",
     hint: "Una comilla que no tiene pareja suele causar SyntaxError. Compara la línea con el ejemplo.",
     question: "¿Qué conviene hacer cuando aparece un error?",
     options: ["Leer la pista y revisar el código con calma.", "Cerrar todo y rendirse.", "Borrar todas las instrucciones."],

@@ -1,9 +1,9 @@
 # Child Course: Python Club
 
 This Spanish-language course introduces Python through 32 guided missions for a
-child around nine years old. Each mission presents one idea, a short code
-fragment with an explanation, a challenge to solve in an external editor, a
-comprehension question, and a progress star.
+child around nine years old. Each mission presents one idea, a runnable
+example, a challenge to solve in an external editor, two comprehension
+questions, and a progress star.
 
 ## Start the course
 
@@ -23,7 +23,7 @@ File > Save As, then F5). Sit next to the child and read the steps aloud.
 - A story and the idea of the day.
 - New words with their meaning, including English keywords such as `print`.
 - The example read line by line, plus what appears on screen.
-- A typing drill: the child types the code by hand, each line turns green when
+- A typing drill based on a short excerpt in later missions. Each line turns green when
   it is right, pasting is disabled, and code cannot be copied from the page.
 - Keyboard help listing only the symbols used by that mission, with the Alt
   code (for example `\` is Alt + 92) and the key combination.
@@ -46,3 +46,9 @@ descriptively named file so the child can compare versions.
 
 The browser stores quiz progress locally. Clearing browser storage or changing
 browsers does not transfer that progress automatically.
+
+## Verify the course
+
+Run `pnpm check` with Node.js and Python 3.13 available. It checks the
+JavaScript, the structure of the mission guides, and the output of all 32
+runnable Python examples.

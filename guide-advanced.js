@@ -3,10 +3,10 @@
 /** Beginner guide for missions 13 to 32; same fields as guide-basics.js. */
 window.CHILD_GUIDE_ADVANCED = [
   {
-    words: [["Parámetro", "Una caja que la función recibe para trabajar. Aquí se llama puntos."], ["return", "Significa «devuelve». La función entrega su resultado a quien la llamó."], ["Argumento", "El dato real que envías al llamar la función, como el 5 en puntos_dobles(5)."]],
-    lines: ["Crea una función llamada puntos_dobles. Entre los paréntesis está el parámetro puntos: ahí llegará el número que le envíes.", "La nota entre tres comillas explica qué hace la función. No muestra nada en pantalla.", "Un comentario con una pregunta para ti. Lo que falta es una línea que empiece con return."],
-    output: "",
-    note: "No aparece nada todavía. Completa la función con return puntos * 2 y agrega al final print(puntos_dobles(5)). Entonces verás 10.",
+    words: [["Parámetro", "El nombre que recibe un dato dentro de la función. Aquí es points."], ["return", "Significa «devuelve». La función entrega su resultado a quien la llamó."], ["Argumento", "El dato real que envías al llamar la función, como el 5 en double_points(5)."]],
+    lines: ["Define double_points, la función que duplica los puntos. El valor que le envíes se guarda con el nombre points.", "La nota en inglés entre tres comillas explica qué hace la función.", "Multiplica los puntos por 2 y devuelve el resultado.", "Llama a double_points con 5. Cuando la función devuelve 10, print lo muestra."],
+    output: "10",
+    note: "Prueba también con 0 y con 7. Deberías ver 0 y 14, respectivamente.",
     oops: "Si ves None en la pantalla, a la función le falta el return: hizo la cuenta pero no entregó el resultado."
   },
   {
@@ -18,17 +18,17 @@ window.CHILD_GUIDE_ADVANCED = [
   },
   {
     words: [["try", "Significa «intenta». Debajo va lo que podría fallar."], ["except", "Significa «excepto» o «si falla». Debajo va lo que hay que hacer cuando ocurre el error."], ["ValueError", "Error que aparece cuando un dato no sirve para lo que se pidió."]],
-    lines: ["Avisa a Python: intenta hacer lo de abajo, pero puede fallar.", "Intenta convertir el texto \"nueve\" en número. No puede, porque int solo entiende cifras como \"9\".", "Si ocurre un ValueError, en vez de detener todo el programa, haz lo que está debajo.", "Un comentario con una pregunta para ti. Aquí falta una instrucción de verdad."],
-    output: "",
-    note: "Si lo ejecutas así, Python se queja: debajo de except tiene que haber al menos una instrucción. Cambia el comentario por print(\"Escribe el número con cifras, por ejemplo 9\").",
+    lines: ["Avisa a Python: intenta hacer lo de abajo, pero puede fallar.", "Intenta convertir el texto \"nueve\" en un número entero. Esa palabra provoca ValueError.", "Si ocurre ValueError, ejecuta el bloque que sigue.", "Muestra una pista que ayuda a escribir un número válido.", "Si el intento funcionó, entra en el bloque else.", "Muestra la edad que se guardó cuando la conversión funcionó."],
+    output: "Escribe la edad con cifras, por ejemplo 9.",
+    note: "Cambia \"nueve\" por \"9\". Ahora la conversión funciona, el programa se salta el aviso y muestra 9.",
     oops: "¿IndentationError justo después de except? Falta la instrucción de adentro, o le faltan sus cuatro espacios."
   },
   {
     words: [["Archivo", "Un documento guardado en la computadora. No se borra al cerrar el programa."], ["open", "Significa «abrir». Abre un archivo para escribir en él o para leerlo."], ["with", "Significa «con». Usa el archivo y lo cierra solito al terminar."], ["\"w\"", "Viene de «write», escribir. Abre el archivo para guardar texto nuevo."]],
-    lines: ["Abre un archivo llamado nota.txt para escribir y lo llama archivo. Si no existía, lo crea.", "Escribe el texto dentro del archivo. En la pantalla no se ve nada todavía.", "Abre el mismo archivo otra vez, ahora solo para leer.", "Lee todo lo que hay en el archivo y lo muestra en la pantalla."],
+    lines: ["Abre score-note.txt para escribir. score_file nos permite usar el archivo. UTF-8 conserva letras como ó y ñ.", "Guarda el texto. Al salir del bloque with, Python cierra el archivo.", "Vuelve a abrir score-note.txt, esta vez para leerlo con la misma codificación.", "read lee el texto entero y print lo muestra."],
     output: "Pipo encontró 10 estrellas",
-    note: "Busca en la carpeta donde guardaste tu programa: ahí apareció un archivo nuevo llamado nota.txt. ¡Ábrelo con doble clic!",
-    oops: "Cuidado: abrir con \"w\" borra lo que el archivo tenía antes y empieza de cero. Si quieres agregar sin borrar, usa \"a\"."
+    note: "Si ejecutaste con F5 en IDLE, abre score-note.txt en la carpeta de tu misión. Verás el texto guardado.",
+    oops: "Si aparece FileNotFoundError en la línea que lee la nota, revisa que ambos open usen exactamente el mismo nombre y que primero se ejecute el bloque que escribe. Abrir con \"w\" reemplaza el contenido previo: usa un archivo de práctica para el reto."
   },
   {
     words: [["CSV", "Una tabla escrita como texto: cada renglón es una fila y las comas separan las columnas."], ["Fila", "Un renglón de la tabla, con los datos de una sola persona o cosa."], ["Columna", "Un mismo tipo de dato para todas las filas, como «nombre» o «puntos»."]],
@@ -102,9 +102,9 @@ window.CHILD_GUIDE_ADVANCED = [
   },
   {
     words: [["API", "Un acuerdo para que dos programas se hablen: uno pregunta y el otro responde."], ["Petición", "El mensaje que un programa envía para pedir algo."], ["Respuesta", "Lo que el otro programa contesta."]],
-    lines: ["Un diccionario que imita una petición: dice qué acción se pide y qué se busca.", "Un diccionario que imita la respuesta: dice si lo encontró y de qué color es.", "Pregunta: ¿el dato \"encontrado\" de la respuesta es verdadero?", "Si lo es, muestra un mensaje con el color que venía en la respuesta."],
-    output: "¡Encontré una estrella dorado !",
-    note: "Aquí los dos programas son imaginarios. En una API de verdad, la petición viaja por internet hasta otra computadora.",
+    lines: ["Crea el catálogo de dibujos y sus colores.", "Prepara una petición para buscar una estrella.", "Lee el dibujo de la petición y busca su color. get devuelve None si no hay coincidencia.", "Prepara una respuesta con dos datos: si hubo coincidencia (found) y el color (color).", "Lee found para decidir qué mensaje mostrar.", "Una cadena con f sustituye las llaves por el color de la respuesta.", "Si found es falso, sigue este otro camino.", "Muestra un aviso cuando el catálogo no tiene ese dibujo."],
+    output: "¡Encontré una estrella dorada!",
+    note: "Este ejemplo simula una petición y una respuesta con diccionarios en el mismo programa. No necesita internet.",
     oops: "¿KeyError? Pediste una etiqueta que no existe en el diccionario. Revisa que esté escrita igual, con sus comillas."
   },
   {
@@ -115,10 +115,10 @@ window.CHILD_GUIDE_ADVANCED = [
     oops: "Preguntar con in antes de buscar evita un KeyError. Es como mirar el menú antes de pedir."
   },
   {
-    words: [["Validar", "Revisar que un dato tenga sentido antes de usarlo."], ["Dígito", "Cada una de las cifras del 0 al 9."], ["isdigit", "Pregunta en inglés: «¿son solo dígitos?». Responde verdadero o falso."], ["Dato privado", "Información que no se comparte: contraseñas, dirección, teléfono."]],
-    lines: ["Guarda una respuesta como texto, igual que la entregaría input.", "Pregunta: ¿el texto tiene solo cifras?", "Si es así, ya es seguro convertirlo en número.", "Segunda revisión: ¿el número está entre 0 y 100? <= significa «menor o igual».", "Si pasa las dos revisiones, se acepta.", "Si es un número pero está fuera del límite, sigue por aquí.", "Explica cuál es el límite.", "Este else es del primer if: llega aquí si el texto no eran solo cifras.", "Explica qué debe escribir la persona."],
+    words: [["Validar", "Revisar que un dato tenga sentido antes de usarlo."], ["Dígito", "Cada una de las cifras del 0 al 9."], ["isdecimal", "Comprueba que haya una o más cifras decimales."], ["Dato privado", "Información que no se comparte: contraseñas, dirección, teléfono."]],
+    lines: ["Guarda una respuesta como texto, igual que la entregaría input.", "Combina tres revisiones con and: isascii acepta caracteres básicos, isdecimal exige cifras y len comprueba que haya como máximo tres.", "Convierte el texto a un número entero después de revisarlo.", "Segunda revisión: ¿el número está entre 0 y 100? <= significa «menor o igual».", "Si pasa las dos revisiones, se acepta.", "Si es un número pero está fuera del límite, sigue por aquí.", "Explica cuál es el límite.", "Este else pertenece al primer if. Se usa si alguna de las tres comprobaciones del texto falla.", "Explica qué debe escribir la persona."],
     output: "Puntaje aceptado: 12",
-    note: "Prueba con \"250\" y con \"hola\": cada uno va por un camino distinto.",
+    note: "Prueba con \`\"0\"\`, \`\"100\"\`, \`\"101\"\` y \`\"hola\"\`. Los dos primeros pasan, el tercero está fuera del límite y el último no contiene cifras.",
     oops: "Fíjate bien en la sangría: cada else tiene que estar alineado con el if al que responde."
   },
   {
@@ -129,9 +129,10 @@ window.CHILD_GUIDE_ADVANCED = [
   },
   {
     words: [["Proyecto final", "Un programa tuyo, de principio a fin, que usa lo que aprendiste."], ["Plan", "La lista de pasos que escribes antes de empezar."], ["Mejorar", "Agregar una cosa pequeña cada vez y probar que siga funcionando."]],
-    lines: ["Crea una función que recibe el nombre de quien juega.", "Da la bienvenida usando ese nombre.", "Explica cuál es la misión.", "Llama a la función para empezar la aventura."],
-    output: "¡Bienvenido, Explorador !\nTu misión: encontrar tres estrellas ⭐",
-    note: "Este es solo el comienzo. Agrega una pregunta con input, una decisión con if y una prueba con assert.",
+    lines: ["Define una función que recibe el lugar donde se busca.", "La nota en inglés explica en qué lugar está la estrella.", "Pregunta si el lugar elegido es la cueva.", "Si lo es, devuelve el mensaje de victoria.", "Si eliges otro lugar, devuelve el otro mensaje.", "Comprueba que buscar en la cueva encuentre la estrella.", "Comprueba que el bosque produzca un resultado distinto.", "Cuando pasan las pruebas, pregunta a quien juega dónde quiere buscar.", "Llama a find_star con esa respuesta y muestra el resultado."],
+    output: "¿Dónde buscas, cueva o bosque? cueva\n¡Encontraste una estrella! ⭐",
+    input: "cueva",
+    note: "En esta partida la persona eligió cueva. Escribe bosque en la siguiente partida para comprobar el otro camino antes de diseñar tu propio juego.",
     oops: "Si tu proyecto se vuelve muy grande y algo falla, vuelve a la última versión que funcionaba y agrega las cosas de una en una."
   }
 ];

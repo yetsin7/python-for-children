@@ -52,7 +52,7 @@ window.CHILD_SETUP = {
         "Ve al Escritorio: la pantalla principal, donde está el fondo de pantalla.",
         "Haz clic derecho en un lugar vacío.",
         "Elige «Nuevo» y después «Carpeta».",
-        "Escribe el nombre mis-misiones y presiona Enter.",
+        "Ponle `python-missions` y presiona Enter.",
         "¡Listo! Ahí vivirán todos tus programas."
       ]
     },
@@ -72,7 +72,7 @@ window.CHILD_SETUP = {
       text: "Estos son los cuatro pasos que repetirás en todas las misiones: escribir, guardar, ejecutar y mirar.",
       items: [
         "Escribir: en la hoja vacía escribe print(\"¡Hola!\"). Revisa que haya dos paréntesis y dos comillas.",
-        "Guardar: haz clic en «File» y luego en «Save As». Busca tu carpeta mis-misiones, escribe el nombre mision-1 y haz clic en «Guardar».",
+        "Guardar: haz clic en «File > Save As». Abre tu carpeta `python-missions`, escribe `mission-1.py` y haz clic en «Guardar».",
         "Ejecutar: aprieta la tecla F5, que está en la fila de arriba del teclado. En algunas laptops hay que mantener apretada la tecla Fn mientras aprietas F5. También puedes hacer clic en «Run» y luego en «Run Module».",
         "Mirar: en la ventana del >>> debe aparecer ¡Hola!. ¡Ese es tu primer programa funcionando!",
         "Cada vez que cambies algo, guarda con Ctrl + S y aprieta F5 otra vez."
@@ -83,7 +83,7 @@ window.CHILD_SETUP = {
       text: "A todas las personas que programan les salen errores, todos los días. Un error no es una mala nota: es una pista.",
       items: [
         "Si aparecen letras rojas, no te asustes. Python está avisando que no entendió algo.",
-        "Lee la última línea roja. Ahí dice qué tipo de problema es.",
+        "Lee la última línea roja. `SyntaxError` quiere decir que falta o sobra algo en una instrucción. Si IDLE muestra «File not found», busca el archivo en `python-missions` y comprueba su nombre y la terminación `.py`.",
         "Revisa las parejas: cada comilla y cada paréntesis que se abre tiene que cerrarse.",
         "Revisa las mayúsculas: print funciona, Print no.",
         "Arregla una sola cosa, guarda y ejecuta de nuevo.",

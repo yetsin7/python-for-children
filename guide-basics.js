@@ -3,7 +3,8 @@
 /**
  * Beginner guide for missions 1 to 12.
  * words: new vocabulary; lines: one explanation per non-empty example line;
- * output: exact screen text; note: optional remark about the output; oops: common mistake and its fix.
+ * output: screen text including any typed response; input: optional typed response;
+ * note: optional remark about the output; oops: common mistake and its fix.
  */
 window.CHILD_GUIDE_BASICS = [
   {
@@ -16,7 +17,7 @@ window.CHILD_GUIDE_BASICS = [
     words: [["Texto", "Letras, palabras o frases. En Python siempre va entre comillas."], ["Comillas", "El símbolo \" que abre y cierra un texto. Se escribe con Shift + 2."], ["Línea", "Un renglón de tu programa. Python lee las líneas de arriba hacia abajo."]],
     lines: ["Muestra el primer mensaje. Todo lo que está entre las dos comillas aparece igualito en la pantalla.", "Muestra una segunda línea. Los emojis también son texto, por eso van entre comillas."],
     output: "¡Pipo encontró un tesoro!\n💎💎💎",
-    oops: "Si solo ves un mensaje, revisa que haya un print en cada línea. Si ves un error, busca la comilla que falta: cada texto necesita una para abrir y otra para cerrar."
+    oops: "Si solo ves un mensaje, revisa que haya un print en cada línea. Si aparece SyntaxError, comprueba que cada mensaje tenga una comilla recta para abrir y otra para cerrar. Si IDLE dice que no encuentra el archivo, abre la carpeta donde lo guardaste, busca mission-2.py y ábrelo desde «File > Open». Luego ejecuta esa ventana con F5."
   },
   {
     words: [["Número", "Una cantidad. Los números se escriben sin comillas."], ["Operación", "Una cuenta: sumar, restar o multiplicar."], ["Asterisco *", "El símbolo para multiplicar. Se escribe con Shift y la tecla del signo +."]],
@@ -34,6 +35,7 @@ window.CHILD_GUIDE_BASICS = [
     words: [["input", "Palabra en inglés que significa «entrada». Hace una pregunta y espera a que escribas."], ["Respuesta", "Lo que tú escribes con el teclado. Termina cuando presionas Enter."], ["Unir textos", "Pegar un texto con otro usando el signo +."]],
     lines: ["input muestra la pregunta y el programa se queda esperando. Cuando escribes tu nombre y presionas Enter, tu respuesta se guarda en la caja nombre.", "Pega tres textos con el signo +: el saludo, lo que hay en la caja nombre y el signo de admiración. Después muestra todo junto."],
     output: "¿Cómo te llamas? Lía\n¡Hola, Lía!",
+    input: "Lía",
     note: "En este ejemplo la persona escribió Lía. Tú verás el nombre que escribas.",
     oops: "¿El programa parece congelado? No está roto: está esperando tu respuesta. Haz clic en la ventana donde apareció la pregunta, escribe y presiona Enter."
   },
@@ -57,11 +59,11 @@ window.CHILD_GUIDE_BASICS = [
     oops: "¿Los números no paran de salir? Olvidaste la línea que resta 1, así que la condición nunca deja de ser cierta. Presiona Ctrl + C para detener el programa y agrégala."
   },
   {
-    words: [["Función", "Un grupo de instrucciones con nombre. Es como enseñarle un truco nuevo a Pipo."], ["def", "Viene de «definir». Sirve para crear una función."], ["Llamar", "Usar la función. Se hace escribiendo su nombre con paréntesis: saludar()."]],
-    lines: ["def crea una función llamada saludar. Los paréntesis vacíos dicen que no necesita datos. Los dos puntos avisan que debajo van sus instrucciones.", "Las tres comillas guardan una nota que explica para qué sirve la función. Es para las personas; no muestra nada en pantalla.", "Las líneas que empiezan con # son comentarios: Python las ignora. Aquí hay una pregunta para ti: ¿qué instrucción falta?"],
-    output: "",
-    note: "¡No aparece nada, y está bien! Crear una función es como escribir una receta: todavía nadie cocinó. Agrega un print dentro de la función y después escribe saludar() al final, sin espacios al inicio, para llamarla.",
-    oops: "Si agregaste el print y aún no aparece nada, te falta llamar a la función. Escribe saludar() en la última línea, pegado al borde izquierdo."
+    words: [["Función", "Un grupo de instrucciones con nombre. Es como enseñarle un truco nuevo a Pipo."], ["def", "Viene de «definir». Sirve para crear una función."], ["Llamar", "Usar la función. Aquí escribimos `greet()` para llamar a la función que saluda."]],
+    lines: ["def crea una función llamada greet. Los paréntesis vacíos dicen que no necesita datos. Los dos puntos avisan que debajo van sus instrucciones.", "Las tres comillas guardan una nota en inglés que describe la función. La nota no aparece en la pantalla.", "print muestra el saludo cuando llamamos a la función. Los cuatro espacios lo dejan dentro de la función.", "greet() pone en marcha el saludo. Esta línea empieza en el borde izquierdo porque está fuera de la función."],
+    output: "¡Hola, explorador!",
+    note: "Agrega otra llamada a `greet()` después de la última línea. Al ejecutar el programa, el saludo aparecerá dos veces.",
+    oops: "Si no aparece el saludo, busca la llamada `greet()` al final. Si la dejas dentro de la función, el programa termina sin llamarla desde fuera."
   },
   {
     words: [["Lista", "Una fila de cosas guardadas en orden, dentro de una sola caja."], ["Corchetes [ ]", "Los símbolos que abren y cierran una lista."], ["append", "Palabra en inglés que significa «agregar al final»."], ["Elemento", "Cada una de las cosas que hay en la lista."]],
@@ -74,13 +76,14 @@ window.CHILD_GUIDE_BASICS = [
     words: [["Error", "Un mensaje de Python que avisa que no entendió algo. Es una pista, no un regaño."], ["SyntaxError", "Error de escritura: falta o sobra un símbolo."], ["Depurar", "Buscar y arreglar un error, como hace un detective."]],
     lines: ["Guarda un texto en la caja mensaje.", "Muestra lo que hay en la caja mensaje."],
     output: "¡Pista encontrada!",
-    note: "Ahora quita una comilla a propósito y ejecuta. Lee el mensaje rojo: dice en qué línea está el problema. Vuelve a poner la comilla y mira cómo desaparece.",
-    oops: "Cuando veas un error: respira, lee la última línea del mensaje, busca el número de línea y compara esa línea con el ejemplo, símbolo por símbolo. Arregla una sola cosa y prueba otra vez."
+    note: "Primero quita la última comilla del texto y ejecuta. Busca SyntaxError y repón la comilla. Luego cambia la segunda línea a `print(mesage)`. Aparece NameError porque `mesage` y `message` son nombres distintos. Corrige el nombre, guarda y vuelve a ejecutar.",
+    oops: "Lee el tipo de error al final del mensaje. Si dice SyntaxError, revisa los signos de la línea que señala Python. Si dice NameError, compara el nombre que usaste con el que aparece en la línea donde lo guardaste."
   },
   {
     words: [["int", "Viene de «integer», que significa número entero. Convierte un texto en número."], ["Signo ==", "Dos signos iguales juntos preguntan «¿son iguales?». Un solo = guarda; dos == comparan."], ["Proyecto", "Un programa que junta varias ideas para hacer algo completo."]],
     lines: ["Guarda el número secreto en una caja. Puedes cambiarlo por otro.", "Aquí pasan tres cosas, de adentro hacia afuera: input hace la pregunta y espera; int convierte lo que escribiste en un número; y el resultado se guarda en la caja respuesta.", "Pregunta: ¿la respuesta es igual al secreto? Fíjate en los dos signos ==.", "Si son iguales, muestra el mensaje de victoria.", "Si no son iguales, sigue por este otro camino.", "Muestra un mensaje y, después de la coma, el número que hay en la caja secreto."],
     output: "Adivina el número del 1 al 10: 7\n¡Ganaste! 🏆",
+    input: "7",
     note: "En este ejemplo la persona escribió 7. Si escribes otro número, verás el otro mensaje.",
     oops: "¿ValueError? Escribiste letras u otra cosa que no es un número, y int no pudo convertirlo. Ejecuta de nuevo y escribe solo cifras, como 7. ¿Siempre pierdes aunque aciertes? Revisa que hayas usado == y no un solo =."
   }

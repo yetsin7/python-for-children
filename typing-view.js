@@ -2,9 +2,9 @@
 
 /** Typing drill, keyboard help, practice streak and ideas page for the children's course. */
 
-/** Select the revealed example lines worth typing: real code, not comments or notes. */
+/** Keep only executable code from the lines selected for the typing drill. */
 function typingLines(lesson) {
-  return visibleCodeLines(lesson).filter((line) => {
+  return drillCodeLines(lesson).filter((line) => {
     const text = line.trim();
     return !text.startsWith("#") && !text.startsWith('"""');
   });

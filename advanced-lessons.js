@@ -3,11 +3,11 @@
 window.ADVANCED_CHILD_LESSONS = [
   {
     id: 13, emoji: "🎲", title: "Puntos y reglas", story: "¡Pipo ganó puntos! Una función puede recibir un número y devolver una respuesta.",
-    idea: "Los nombres entre paréntesis, como puntos, son parámetros: lugares donde la función recibe información. El valor que enviamos, como 5, es el argumento. La nota entre tres comillas se llama docstring y explica la función. return significa «devuelve» y entrega un resultado para que otra parte del programa lo use.",
-    example: "def puntos_dobles(puntos):\n    \"\"\"Devuelve el puntaje multiplicado por dos.\"\"\"\n    # ¿Qué valor devolverías con return?",
+    idea: "Los nombres entre paréntesis, como points, son parámetros: lugares donde la función recibe información. El valor que enviamos, como 5, es el argumento. La nota entre tres comillas se llama docstring y explica la función. return significa «devuelve» y entrega un resultado para que otra parte del programa lo use.",
+    example: "def double_points(points):\n    \"\"\"Return twice the player's original score.\"\"\"\n    return points * 2\n\nprint(double_points(5))",
     challenge: "Cambia la función para regalar 3 puntos extra en vez de duplicarlos.",
-    starter: "def puntos_extra(puntos):\n    return puntos + 3\n\nprint(puntos_extra(5))",
-    hint: "Cambia la operación después de return. La función de este ejemplo entrega 8.",
+    starter: "def award_bonus(points):\n    \"\"\"Add three bonus points to the player's score.\"\"\"\n    return points + 3\n\nprint(award_bonus(5))",
+    hint: "Para el reto, cambia la operación después de return por points + 3. Con 5 puntos de entrada, deberías ver 8.",
     question: "¿Qué hace return dentro de una función?",
     options: ["Devuelve un resultado.", "Repite el código.", "Cierra el navegador."],
     answer: 0, why: "return devuelve el resultado para que otra parte del programa pueda usarlo."
@@ -26,9 +26,9 @@ window.ADVANCED_CHILD_LESSONS = [
   {
     id: 15, emoji: "🧯", title: "Una red para los errores", story: "¿Y si alguien escribe una letra donde esperábamos un número? Pipo puede responder con amabilidad.",
     idea: "try significa «intenta»: las instrucciones debajo podrían fallar. int(...) intenta convertir texto en un número entero. \"nueve\" no es un número escrito con cifras, así que Python produce ValueError (un aviso de que el valor no sirve para esa operación). except significa «si pasa este error»: except ValueError responde solo a ese problema. No es para esconder errores; es para explicar qué puede hacer la persona.",
-    example: "try:\n    edad = int(\"nueve\")\nexcept ValueError:\n    # ¿Qué mensaje ayudaría a la persona?",
+    example: "try:\n    age = int(\"nueve\")\nexcept ValueError:\n    print(\"Escribe la edad con cifras, por ejemplo 9.\")\nelse:\n    print(age)",
     challenge: "Cambia el mensaje para explicar con amabilidad qué debe escribir la persona.",
-    starter: "try:\n    numero = int(\"nueve\")\nexcept ValueError:\n    print(\"¡Ups! Prueba con un número, como 9\")",
+    starter: "try:\n    age = int(\"nueve\")\nexcept ValueError:\n    print(\"¡Ups! Prueba con un número, como 9.\")\nelse:\n    print(age)",
     hint: "El código que puede fallar va debajo de try. La respuesta al error va debajo de except.",
     question: "¿Qué significa except ValueError?",
     options: ["Si el valor no sirve para la conversión, responde aquí.", "Repite todo para siempre.", "Convierte texto en una lista."],
@@ -37,10 +37,10 @@ window.ADVANCED_CHILD_LESSONS = [
   {
     id: 16, emoji: "📓", title: "Guardar una nota", story: "Pipo no quiere olvidar su puntaje cuando termina una partida.",
     idea: "Un archivo guarda texto para leerlo después. Con open(..., \"w\") abrimos un archivo para escribir; with lo cierra ordenadamente al terminar.",
-    example: "with open(\"nota.txt\", \"w\") as archivo:\n    archivo.write(\"Pipo encontró 10 estrellas\")\n\nwith open(\"nota.txt\") as archivo:\n    print(archivo.read())",
+    example: "with open(\"score-note.txt\", \"w\", encoding=\"utf-8\") as score_file:\n    score_file.write(\"Pipo encontró 10 estrellas\")\n\nwith open(\"score-note.txt\", encoding=\"utf-8\") as score_file:\n    print(score_file.read())",
     challenge: "Cambia la nota para guardar tu propio récord. ¿Qué ocurre si escribes otra nota con el mismo nombre de archivo?",
-    starter: "with open(\"mi-record.txt\", \"w\") as archivo:\n    archivo.write(\"Mi mejor puntaje es 10\")\n\nwith open(\"mi-record.txt\") as archivo:\n    print(archivo.read())",
-    hint: "El nombre del archivo va entre comillas. El archivo aparecerá en la misma carpeta donde guardaste tu programa.",
+    starter: "with open(\"my-record.txt\", \"w\", encoding=\"utf-8\") as score_file:\n    score_file.write(\"Mi mejor puntaje es 10\")\n\nwith open(\"my-record.txt\", encoding=\"utf-8\") as score_file:\n    print(score_file.read())",
+    hint: "El nombre del archivo va entre comillas. Si ejecutas el programa guardado con F5 en IDLE, busca la nota en la carpeta del programa.",
     question: "¿Para qué sirve with open(...)?",
     options: ["Abre un archivo y ayuda a cerrarlo ordenadamente.", "Abre una página de internet.", "Suma los puntos."],
     answer: 0, why: "with se ocupa del archivo y lo cierra al terminar el bloque."
@@ -169,10 +169,10 @@ window.ADVANCED_CHILD_LESSONS = [
   {
     id: 28, emoji: "📬", title: "Mensajes entre computadoras", story: "Pipo quiere pedir un dibujo a una biblioteca de dibujos en internet.",
     idea: "Una API es una forma acordada para que dos programas se pidan información. Un programa envía una petición y recibe una respuesta, como una pregunta y su contestación.",
-    example: "peticion = {\"accion\": \"buscar\", \"dibujo\": \"estrella\"}\nrespuesta = {\"encontrado\": True, \"color\": \"dorado\"}\n\nif respuesta[\"encontrado\"]:\n    print(\"¡Encontré una estrella\", respuesta[\"color\"], \"!\")",
+    example: "drawings = {\"estrella\": \"dorada\"}\nrequest = {\"drawing\": \"estrella\"}\ncolor = drawings.get(request[\"drawing\"])\nresponse = {\"found\": color is not None, \"color\": color}\n\nif response[\"found\"]:\n    print(f\"¡Encontré una estrella {response['color']}!\")\nelse:\n    print(\"No encontré ese dibujo.\")",
     challenge: "Inventa otra petición y la respuesta que devolvería tu biblioteca imaginaria.",
     starter: "peticion = {\"accion\": \"buscar\", \"animal\": \"gato\"}\nrespuesta = {\"encontrado\": True, \"sonido\": \"miau\"}\nprint(respuesta[\"sonido\"])",
-    hint: "Los diccionarios pueden representar los datos que viajan en una petición y una respuesta.",
+    hint: "Cambia el dibujo en la petición. Si el nombre no está en drawings, get devuelve None y verás el aviso. Agrega ese dibujo a la biblioteca y vuelve a probar.",
     question: "¿Para qué sirve una API?",
     options: ["Para que dos programas se comuniquen siguiendo reglas.", "Para pintar la computadora.", "Para escribir sin guardar."],
     answer: 0, why: "Una API define cómo un programa puede pedir datos o acciones a otro."
@@ -191,10 +191,10 @@ window.ADVANCED_CHILD_LESSONS = [
   {
     id: 30, emoji: "🔒", title: "Guardianes de los datos", story: "La tiendita de Pipo debe aceptar datos seguros y cuidar la información de sus amigos.",
     idea: "Validar significa comprobar que un dato tenga sentido antes de usarlo. No guardes contraseñas ni datos privados en un juego de práctica.",
-    example: "respuesta = \"12\"\n\nif respuesta.isdigit():\n    puntos = int(respuesta)\n    if 0 <= puntos <= 100:\n        print(\"Puntaje aceptado:\", puntos)\n    else:\n        print(\"El puntaje debe estar entre 0 y 100\")\nelse:\n    print(\"Escribe números, sin letras\")",
+    example: "answer = \"12\"\n\nif answer.isascii() and answer.isdecimal() and len(answer) <= 3:\n    points = int(answer)\n    if 0 <= points <= 100:\n        print(\"Puntaje aceptado:\", points)\n    else:\n        print(\"El puntaje debe estar entre 0 y 100\")\nelse:\n    print(\"Escribe de una a tres cifras, del 0 al 9\")",
     challenge: "Cambia el límite del puntaje y prueba un número demasiado grande.",
-    starter: "edad = \"9\"\nif edad.isdigit():\n    print(\"Gracias por escribir un número\")\nelse:\n    print(\"Prueba con números, no con letras\")",
-    hint: "isdigit() comprueba si el texto contiene solamente dígitos.",
+    starter: "age = \"9\"\nif age.isascii() and age.isdecimal() and len(age) <= 3:\n    print(\"Gracias por escribir un número\")\nelse:\n    print(\"Prueba con una, dos o tres cifras\")",
+    hint: "Primero revisa el texto. Solo si pasa esa revisión conviértelo con int y comprueba si el valor queda dentro del límite del juego.",
     question: "¿Por qué validamos los datos?",
     options: ["Para comprobarlos antes de usarlos y responder con claridad.", "Para guardar contraseñas.", "Para cambiar el teclado."],
     answer: 0, why: "Validar evita que un dato inesperado rompa una regla o confunda a la persona."
@@ -213,10 +213,10 @@ window.ADVANCED_CHILD_LESSONS = [
   {
     id: 32, emoji: "🏆", title: "¡Tu proyecto final!", story: "Llegaste al último nivel. Ahora tú decides qué aventura construir.",
     idea: "Los proyectos buenos empiezan pequeños. Elige una idea, escribe sus reglas, construye una parte, pruébala y luego agrega algo más.",
-    example: "def presentar_aventura(nombre):\n    print(\"¡Bienvenido,\", nombre, \"!\")\n    print(\"Tu misión: encontrar tres estrellas ⭐\")\n\npresentar_aventura(\"Explorador\")",
+    example: "def find_star(place):\n    \"\"\"Reveal the star when the player searches the cave.\"\"\"\n    if place == \"cueva\":\n        return \"¡Encontraste una estrella! ⭐\"\n    return \"Aquí no hay estrellas.\"\n\nassert find_star(\"cueva\") == \"¡Encontraste una estrella! ⭐\"\nassert find_star(\"bosque\") == \"Aquí no hay estrellas.\"\n\nplace = input(\"¿Dónde buscas, cueva o bosque? \")\nprint(find_star(place))",
     challenge: "Crea un juego, una historia con decisiones, una tienda de puntos o una lista para una aventura. Incluye una pregunta, una decisión y una prueba.",
-    starter: "nombre = input(\"¿Cómo se llama tu héroe? \")\nprint(\"¡Vamos a la aventura,\", nombre, \"!\")",
-    hint: "Empieza con un saludo, una regla sencilla y un final. Después puedes añadir listas, funciones o una cuenta de puntos.",
+    starter: "hero_name = input(\"¿Cómo se llama tu héroe? \")\nprint(f\"¡Vamos a la aventura, {hero_name}!\")",
+    hint: "Empieza con dos resultados posibles. Pon la decisión en una función y usa assert para probar ambos caminos antes de pedir una respuesta con input.",
     question: "¿Cuál es una buena forma de empezar un proyecto grande?",
     options: ["Construir y probar primero una parte pequeña.", "Escribir todas las ideas a la vez.", "No probarlo hasta el final."],
     answer: 0, why: "Una parte pequeña que funciona da una base segura para seguir construyendo."

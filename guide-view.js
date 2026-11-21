@@ -4,21 +4,18 @@
 const CHILD_GUIDE = [...window.CHILD_GUIDE_BASICS, ...window.CHILD_GUIDE_ADVANCED];
 
 /**
- * Decide how many example lines a mission reveals to the child.
- * Hidden lines become part of the challenge; revealed lines get a line-by-line explanation.
- * Must return a whole number between 1 and totalLines.
+ * Keep the typing drill short as examples grow in the later missions.
  */
-function visibleLineCount(missionId, totalLines) {
+function typingLineCount(missionId, totalLines) {
   // Stage 1 starts from zero, so complete worked examples teach more than hidden lines.
   if (missionId <= 12) return totalLines;
   return Math.max(1, Math.min(3, totalLines - 1));
 }
 
-/** List the example lines a mission reveals, skipping blank lines. */
-function visibleCodeLines(lesson) {
+/** Select the initial lines for typing practice without changing the worked example. */
+function drillCodeLines(lesson) {
   const codeLines = lesson.example.split("\n").filter((line) => line.trim());
-  const requested = Math.round(Number(visibleLineCount(lesson.id, codeLines.length)));
-  return codeLines.slice(0, Math.max(1, Math.min(codeLines.length, Number.isFinite(requested) ? requested : 1)));
+  return codeLines.slice(0, typingLineCount(lesson.id, codeLines.length));
 }
 
 /** Render new words as a friendly list of term and meaning. */
@@ -27,25 +24,20 @@ function wordsMarkup(words) {
     "<div><dt>" + inlineMarkup(word) + "</dt><dd>" + inlineMarkup(meaning) + "</dd></div>").join("") + "</dl>";
 }
 
-/** Render the revealed example lines, each followed by its plain-language explanation. */
+/** Show the runnable program, what each line does, and the expected result. */
 function codeWalkMarkup(lesson) {
   const guide = CHILD_GUIDE[lesson.id - 1];
   const codeLines = lesson.example.split("\n").filter((line) => line.trim());
-  const requested = Math.round(Number(visibleLineCount(lesson.id, codeLines.length)));
-  const shown = Math.max(1, Math.min(codeLines.length, Number.isFinite(requested) ? requested : 1));
-  const hidden = codeLines.length - shown;
-  let markup = '<pre class="source-code"><code>' + escapeHtml(codeLines.slice(0, shown).join("\n")) +
-    (hidden ? "\n# ... " + (hidden === 1 ? CHILD_UI.guide.hiddenLine : CHILD_UI.guide.hiddenLinesPrefix + " " +
-      hidden + " " + CHILD_UI.guide.hiddenLinesSuffix) + " " + CHILD_UI.guide.challengeSuffix : "") +
+  let markup = '<pre class="source-code" tabindex="0"><code>' + escapeHtml(lesson.example) +
     '</code></pre><ol class="line-walk">';
-  for (let index = 0; index < shown; index += 1) {
-    markup += '<li><code>' + escapeHtml(codeLines[index].trim()) + "</code><p>" +
+  for (let index = 0; index < codeLines.length; index += 1) {
+    markup += '<li><code tabindex="0">' + escapeHtml(codeLines[index]) + "</code><p>" +
       inlineMarkup(guide.lines[index]) + "</p></li>";
   }
   markup += "</ol>";
   if (guide.output) {
-    markup += "<h3>🖥️ " + escapeHtml(hidden ? CHILD_UI.guide.completedOutput : CHILD_UI.guide.output) +
-      '</h3><pre class="screen-output"><code>' + escapeHtml(guide.output) + "</code></pre>";
+    markup += "<h3>🖥️ " + escapeHtml(CHILD_UI.guide.output) +
+      '</h3><pre class="screen-output" tabindex="0"><code>' + escapeHtml(guide.output) + "</code></pre>";
   }
   if (guide.note) markup += '<p class="output-note">' + inlineMarkup(guide.note) + "</p>";
   return markup;

@@ -9,7 +9,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-body { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.65;
+body { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.65; overflow-wrap: anywhere;
   background: radial-gradient(circle at 12% 8%, #ffffff 0, transparent 30%), radial-gradient(circle at 90% 0, #e3f3ff 0, transparent 38%), var(--paper); }
 a { color: var(--purple-dark); text-underline-offset: 3px; }
 button, input, textarea { font: inherit; }
@@ -162,7 +162,7 @@ body:not(.menu-open) .mission-nav { display: none; }
 
 /* Questions and finish */
 .quiz-card { border-color: #ffe08a; background: #fffdf3; box-shadow: 0 6px 0 #ffe08a; }
-.quiz-card fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+.quiz-card fieldset { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
 .quiz-card legend { margin-bottom: 12px; font-size: 20px; font-weight: 800; }
 .quiz-option { display: flex; gap: 14px; align-items: center; margin: 10px 0; padding: 14px 18px; border: 2px solid var(--line); border-radius: 16px; background: #fff; cursor: pointer; font-size: 18px; font-weight: 600; }
 .quiz-option:hover { border-color: var(--purple); }
@@ -181,7 +181,7 @@ body:not(.menu-open) .mission-nav { display: none; }
 .invention p { margin: 0 0 8px; font-size: 16px; }
 .invention-tools { color: var(--purple-dark); font-size: 14px; font-weight: 700; }
 .editor-help { padding: 14px 16px; border-radius: 12px; color: var(--muted); background: #fff; font-size: 16px; }
-.toast { position: fixed; left: 50%; bottom: 28px; z-index: 60; max-width: 520px; padding: 15px 26px; border-radius: 999px; background: var(--purple); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 10px 30px #4b2fb855; transform: translateX(-50%); animation: toast-in .35s ease-out; }
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 60; width: max-content; max-width: min(520px, calc(100% - 24px)); padding: 15px 26px; border-radius: 20px; background: var(--purple); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 10px 30px #4b2fb855; transform: translateX(-50%); animation: toast-in .35s ease-out; }
 .toast + .toast { bottom: 94px; }
 @keyframes toast-in { from { opacity: 0; transform: translateX(-50%) translateY(14px) scale(.92); } }
 .site-footer { display: flex; justify-content: space-between; gap: 15px; padding: 20px 48px 20px calc(var(--nav) + 48px); border-top: 2px solid var(--line); color: var(--muted); font-size: 15px; }
@@ -196,7 +196,7 @@ body.menu-open .menu-toggle { left: calc(var(--nav) + 20px); }
   .topbar { padding: 0 20px; gap: 14px; }
   .progress-wrap { grid-template-columns: auto 170px; }
   .layout, body:not(.menu-open) .layout { display: block; }
-  .mission-nav, body:not(.menu-open) .mission-nav { position: fixed; z-index: 28; top: var(--topbar); left: 0; width: var(--nav); max-width: 86vw; height: calc(100vh - var(--topbar)); background: #fffdf8; box-shadow: 12px 0 30px #241f3d33; }
+  .mission-nav, body:not(.menu-open) .mission-nav { position: fixed; z-index: 28; top: var(--topbar); left: 0; width: var(--nav); max-width: 86vw; height: calc(100dvh - var(--topbar)); overscroll-behavior: contain; background: #fffdf8; box-shadow: 12px 0 30px #241f3d33; }
   body:not(.menu-open) .mission-nav { display: none; }
   body.menu-open .mission-nav { display: block; }
   body.menu-open .menu-toggle { left: 20px; }
@@ -212,17 +212,32 @@ body.menu-open .menu-toggle { left: calc(var(--nav) + 20px); }
   h1 { font-size: 36px; }
 }
 @media (max-width: 760px) {
+  .topbar { gap: 8px; padding-inline: 12px; }
+  .brand { min-width: 0; gap: 8px; font-size: clamp(1rem, 4vw, 1.375rem); }
+  .brand-icon { flex: 0 0 36px; height: 36px; border-radius: 11px; font-size: 22px; }
   .brand small { display: none; }
-  .progress-wrap { grid-template-columns: 1fr; }
-  #reward-label { grid-row: auto; padding: 4px 12px; font-size: 13px; }
+  .progress-wrap { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  #reward-label { grid-row: auto; padding: 4px 8px; font-size: .75rem; white-space: normal; text-align: center; }
   #progress-label, .progress-wrap progress { display: none; }
+  #main-content { padding-inline: clamp(12px, 4vw, 24px); }
+  .welcome, .lesson-heading, .idea-card, .quiz-card, .finish-card, .editor-section { padding: clamp(14px, 4vw, 24px); }
+  h1, .welcome h1 { font-size: clamp(1.75rem, 6vw, 2.375rem); }
   .welcome-art { display: none; }
+  .welcome .button, .welcome .button:not(.button-main) { margin: 0 0 10px; }
+  .lesson-heading { align-items: flex-start; gap: 12px; }
+  .lesson-heading > div { min-width: 0; }
+  .lesson-emoji { flex-basis: 46px; height: 46px; border-radius: 13px; font-size: 26px; }
   .invention-grid { grid-template-columns: 1fr; }
-  .idea-card, .quiz-card, .finish-card, .editor-section { padding: 20px 18px; }
+  .line-walk li { padding: 12px; }
+  .line-walk li::before { position: static; float: left; width: 24px; height: 24px; margin: 4px 8px 4px 0; }
+  .line-walk li > code { display: block; padding: 5px 8px; }
+  .line-walk p { clear: both; }
+  .source-code, .screen-output, .typing-input { padding: 12px; font-size: 1rem; }
+  .site-footer { flex-wrap: wrap; padding-bottom: 82px; }
 }
 
 /* Inline code and keys inside prose */
-.inline-code { padding: 2px 8px; border: 2px solid #ddd3fb; border-radius: 9px; background: #f1ecff; color: #4b2fb8; font: 700 .88em "Cascadia Code", Consolas, monospace; white-space: nowrap; }
+.inline-code { padding: 1px 4px; border: 1px solid #ddd3fb; border-radius: 5px; background: #f1ecff; color: #4b2fb8; font: 700 .9em "Cascadia Code", Consolas, monospace; white-space: break-spaces; }
 .inline-key { display: inline-block; min-width: 28px; margin: 0 1px; padding: 0 9px; border: 2px solid #c9c2de; border-bottom-width: 4px; border-radius: 9px; background: #fff; color: var(--ink); font: 800 .85em "Cascadia Code", Consolas, monospace; text-align: center; white-space: nowrap; }
 .idea-card .inline-code, .story .inline-code, .grownup-note .inline-code { background: #fff; }
 .word-list dt .inline-code { font-size: .95em; }
