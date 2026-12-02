@@ -20,7 +20,7 @@ const CHILD_UI = {
   extraPractice: "🛠️ Un reto más",
   extraQuestion: "Otra pregunta para comprobar lo aprendido",
   checkAnswers: "Comprobar respuestas",
-  completionHelp: "Escribe el código a mano, practica en tu editor y responde correctamente las preguntas para continuar.",
+  completionHelp: "Actualiza el mismo videojuego con los archivos de esta misión, comprueba su resultado y responde correctamente para continuar.",
   pending: "pendiente",
   done: "completada",
   locked: "Completa las misiones anteriores para desbloquear esta misión.",

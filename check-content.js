@@ -7,7 +7,7 @@ const { tmpdir } = require("node:os");
 const path = require("node:path");
 
 global.window = {};
-for (const file of ["lessons", "advanced-lessons", "learning-content", "guide-basics", "guide-advanced", "setup-guide", "keyboard-symbols", "invention-ideas"]) {
+for (const file of ["locales/es/project-path", "lessons", "advanced-lessons", "learning-content", "guide-basics", "guide-advanced", "locales/es/project-lessons", "setup-guide", "keyboard-symbols", "invention-ideas"]) {
   require(path.join(__dirname, file + ".js"));
 }
 

@@ -124,7 +124,8 @@ function renderNavigation(activeId) {
         lesson.id === 23 ? '<h2>' + escapeHtml(CHILD_UI.navigation.stageThree) + '</h2>' : "";
       return stage + '<a class="map-link' + (lesson.id === activeId ? " active" : "") + '" href="#mision-' +
         lesson.id + '"' + (lesson.id === activeId ? ' aria-current="step"' : "") + '><span>' +
-        lesson.emoji + '</span><span class="map-title">' + lesson.id + ". " + escapeHtml(lesson.title) +
+        lesson.emoji + '</span><span class="map-title">' + lesson.id + ". " +
+        escapeHtml(window.PROJECT_PATH.steps[lesson.id - 1].title) +
         '</span><span class="map-check" aria-label="' + (done ? CHILD_UI.done : locked ? CHILD_UI.locked : CHILD_UI.pending) + '">' +
         (done ? "⭐" : locked ? "🔒" : "") + "</span></a>";
     }).join("");
@@ -159,16 +160,14 @@ function renderLesson(id) {
     return;
   }
   renderNavigation(id);
-  const practice = window.CHILD_PRACTICE[id - 1];
-  const extraCorrect = id % practice.options.length;
-  const extraOptions = practice.options.map((_, index) => practice.options[(index - extraCorrect + practice.options.length) % practice.options.length]);
-  const passed = state.quizzes[id] === true && state.extraAnswers[id] === extraCorrect;
+  const projectStage = window.PROJECT_PATH.steps[id - 1];
+  const passed = state.quizzes[id] === true;
   const selectedAnswer = state.quizAnswers[id];
   const guide = CHILD_GUIDE[id - 1];
   const quizShift = (id * 2 + 1) % lesson.options.length;
   const quizOrder = lesson.options.map((_, position) => (position + quizShift) % lesson.options.length);
   const completed = state.completed.includes(id);
-  const canComplete = passed && (state.typed[id] === true || typingLines(lesson).length === 0);
+  const canComplete = passed;
   const nextLink = id < lessons.length
     ? '<a class="button button-main" href="#mision-' + (id + 1) + '">' + escapeHtml(CHILD_UI.lesson.next) + ' →</a>'
     : '<a class="button button-main" href="#inicio">' + escapeHtml(CHILD_UI.lesson.backToMap) + ' 🏆</a>';
@@ -176,29 +175,17 @@ function renderLesson(id) {
     '<header class="lesson-heading"><span class="lesson-emoji" aria-hidden="true">' + lesson.emoji +
     '</span><div><p class="eyebrow">' + escapeHtml(CHILD_UI.lesson.mission) + ' ' + String(id).padStart(2, "0") +
     ' ' + escapeHtml(CHILD_UI.lesson.of) + ' ' + lessons.length +
-    '</p><h1 tabindex="-1">' + escapeHtml(lesson.title) + '</h1></div></header>' +
-    '<p class="story">' + inlineMarkup(lesson.story) + '</p>' +
-    '<section class="idea-card"><h2>💡 ' + escapeHtml(CHILD_UI.lesson.idea) + '</h2><p>' + inlineMarkup(lesson.idea) + '</p></section>' +
+    '</p><h1 tabindex="-1">' + escapeHtml(projectStage.title) + '</h1></div></header>' +
     projectStageMarkup(id) +
     '<section class="idea-card words-card"><h2>📖 ' + escapeHtml(CHILD_UI.lesson.words) + '</h2>' + wordsMarkup(guide.words) + '</section>' +
-    '<section class="editor-section"><div class="section-title"><h2>🔍 ' + escapeHtml(CHILD_UI.lesson.readCode) + '</h2></div>' +
-    '<p>' + escapeHtml(CHILD_UI.lesson.readCodeHelp) + '</p>' + codeWalkMarkup(lesson) + '</section>' + typingMarkup(lesson) +
-    '<section class="editor-section"><div class="section-title"><h2>⌨️ ' + escapeHtml(CHILD_UI.lesson.tryCode) + '</h2></div>' +
-    '<p class="challenge"><strong>🎯 ' + escapeHtml(CHILD_UI.lesson.challenge) + '</strong> ' + inlineMarkup(lesson.challenge) +
-    '</p><details class="hint"><summary>' + escapeHtml(CHILD_UI.lesson.hint) + '</summary><p>' + inlineMarkup(lesson.hint) + '</p></details>' +
-    howToMarkup() + '</section>' +
     '<section class="idea-card oops-card"><h2>🧯 ' + escapeHtml(CHILD_UI.lesson.troubleshooting) + '</h2><p>' + inlineMarkup(guide.oops) + '</p></section>' +
-    '<section class="idea-card"><h2>' + escapeHtml(CHILD_UI.extraPractice) + '</h2><p>' + inlineMarkup(practice.exercise) + '</p></section>' +
     '<form id="quiz-form" class="quiz-card"><h2>🧠 ' + escapeHtml(CHILD_UI.lesson.reflection) + '</h2><fieldset><legend>' +
     inlineMarkup(lesson.question) + "</legend>" + quizOrder.map((index) =>
       '<label class="quiz-option"><input type="radio" name="answer" value="' + index + '"' +
       (selectedAnswer === index ? " checked" : "") + '><span>' +
       inlineMarkup(lesson.options[index]) + "</span></label>").join("") +
-    '</fieldset><fieldset><legend>' + escapeHtml(CHILD_UI.extraQuestion) + ': ' + inlineMarkup(practice.question) + '</legend>' +
-    extraOptions.map((option, index) => '<label class="quiz-option"><input type="radio" name="extra-answer" value="' + index + '"' +
-      (state.extraAnswers[id] === index ? ' checked' : '') + '><span>' + inlineMarkup(option) + '</span></label>').join('') +
     '</fieldset><button class="button button-small" type="submit">' + escapeHtml(CHILD_UI.checkAnswers) + '</button>' +
-    (Number.isInteger(selectedAnswer) && Number.isInteger(state.extraAnswers[id]) ? '<p class="quiz-feedback' + (passed ? "" : " incorrect") +
+    (Number.isInteger(selectedAnswer) ? '<p class="quiz-feedback' + (passed ? "" : " incorrect") +
       '" role="status">' + (passed ? escapeHtml(CHILD_UI.lesson.correct) + ' ' + inlineMarkup(lesson.why) :
       escapeHtml(CHILD_UI.retry)) + "</p>" : "") +
     '</form><section class="finish-card"><h2>⭐ ' + escapeHtml(CHILD_UI.lesson.ready) + '</h2><p>' +
@@ -209,15 +196,11 @@ function renderLesson(id) {
     (completed ? '✅ ' + escapeHtml(CHILD_UI.lesson.completedButton) : escapeHtml(CHILD_UI.lesson.completeButton)) + "</button>" +
     (completed ? nextLink : "") + "</section></article>";
   bindLessonControls(lesson);
-  refreshTyping(lesson);
 }
 
-/** Require both correct answers and the hand-typed code before a mission can be completed. */
+/** Require the concept check after the learner completes the cumulative project stage. */
 function missionReady(lessonId) {
-  const lesson = lessons.find((item) => item.id === lessonId);
-  return state.quizzes[lessonId] === true &&
-    state.extraAnswers[lessonId] === lessonId % window.CHILD_PRACTICE[lessonId - 1].options.length &&
-    (state.typed[lessonId] === true || typingLines(lesson).length === 0);
+  return state.quizzes[lessonId] === true;
 }
 
 /** Enable mission completion after the learner answers correctly. */
@@ -240,15 +223,12 @@ function bindLessonControls(lesson) {
   document.getElementById("quiz-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const selected = main.querySelector('input[name="answer"]:checked');
-    const extraSelected = main.querySelector('input[name="extra-answer"]:checked');
-    if (!selected || !extraSelected) {
+    if (!selected) {
       announce(CHILD_UI.chooseBoth);
       return;
     }
     state.quizAnswers[lesson.id] = Number(selected.value);
-    state.extraAnswers[lesson.id] = Number(extraSelected.value);
-    state.quizzes[lesson.id] = state.quizAnswers[lesson.id] === lesson.answer &&
-      state.extraAnswers[lesson.id] === lesson.id % window.CHILD_PRACTICE[lesson.id - 1].options.length;
+    state.quizzes[lesson.id] = state.quizAnswers[lesson.id] === lesson.answer;
     saveState();
     const previousFeedback = event.target.querySelector(".quiz-feedback");
     if (previousFeedback) previousFeedback.remove();
